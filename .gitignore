@@ -1,0 +1,12 @@
+dist/
+.astro/
+node_modules/
+npm-debug.log*
+.env
+.env.production
+.DS_Store
+.idea/
+.claude/settings.local.json
+
+# old standalone grant calendar (kept locally, not published)
+GrantCalendar/

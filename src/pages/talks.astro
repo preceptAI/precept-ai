@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { getTalks, formatDate, isoDay } from "../lib/content";
+
+const talks = await getTalks();
+const points = talks.map((t) => ({
+  id: t.id,
+  title: t.data.title,
+  event: t.data.event,
+  city: t.data.city,
+  date: isoDay(t.data.date),
+  dateLabel: formatDate(t.data.date),
+  lat: t.data.lat,
+  lng: t.data.lng,
+}));
+---
+
+<BaseLayout title="Talks" description="Talks and presentations by lab members.">
+  <PageHeader title="Talks" lead="Where lab members are presenting.">
+    <ul class="mt-5 flex gap-5 text-sm text-muted">
+      <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-upcoming"></span> Upcoming</li>
+      <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-past"></span> Past</li>
+    </ul>
+  </PageHeader>
+
+  <div class="container-page">
+    <div
+      id="talk-map"
+      class="h-[60vh] min-h-80 w-full overflow-hidden rounded-md border border-line bg-surface"
+      data-points={JSON.stringify(points)}
+      role="region"
+      aria-label="Map of talk locations"
+    >
+    </div>
+
+    <div class="mt-12 grid gap-12 md:grid-cols-2">
+      {
+        (["upcoming", "past"] as const).map((kind) => (
+          <section>
+            <h2 class="border-b border-line pb-2 text-sm font-medium tracking-wide text-muted uppercase">
+              {kind === "upcoming" ? "Upcoming" : "Past"}
+            </h2>
+            <ul class="divide-y divide-line" data-talk-list={kind}>
+              {talks.map((t) => (
+                <li id={t.id} class="scroll-mt-6 py-4" data-date={isoDay(t.data.date)}>
+                  <time class="text-sm text-muted tabular-nums" datetime={isoDay(t.data.date)}>{formatDate(t.data.date)}</time>
+                  <p class="mt-1 font-medium">
+                    {t.data.url ? <a class="hover:underline" href={t.data.url}>{t.data.title}</a> : t.data.title}
+                  </p>
+                  <p class="text-sm text-muted">
+                    {t.data.speakers.join(", ")} · {t.data.event}
+                    {t.data.venue && <>, {t.data.venue}</>}, {t.data.city}
+                  </p>
+                  <p class="mt-1 flex gap-3 text-sm">
+                    <button type="button" class="link cursor-pointer" data-focus={t.id}>Show on map</button>
+                    {t.data.slides && <a class="link" href={t.data.slides}>Slides</a>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p class="hidden py-4 text-sm text-muted" data-empty={kind}>None yet.</p>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import L from "leaflet";
+  import "leaflet/dist/leaflet.css";
+
+  type Point = { id: string; title: string; event: string; city: string; date: string; dateLabel: string; lat: number; lng: number };
+
+  const el = document.getElementById("talk-map");
+  const points: Point[] = JSON.parse(el?.dataset.points ?? "[]");
+  const today = new Date().toISOString().slice(0, 10);
+  const css = getComputedStyle(document.documentElement);
+  const colors = {
+    upcoming: css.getPropertyValue("--color-upcoming").trim() || "#2f5bd3",
+    past: css.getPropertyValue("--color-past").trim() || "#9aa0aa",
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-talk-list]").forEach((list) => {
+    const kind = list.dataset.talkList;
+    const items = [...list.querySelectorAll<HTMLElement>("li[data-date]")];
+    if (kind === "upcoming") items.reverse().forEach((li) => list.append(li));
+    let shown = 0;
+    items.forEach((li) => {
+      const upcoming = (li.dataset.date ?? "") >= today;
+      li.hidden = (kind === "upcoming") !== upcoming;
+      if (!li.hidden) shown++;
+    });
+    if (!shown) document.querySelector(`[data-empty="${kind}"]`)?.classList.remove("hidden");
+  });
+
+  if (el) {
+    const map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    const markers = new Map<string, L.CircleMarker>();
+    const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date));
+    for (const p of sorted) {
+      const upcoming = p.date >= today;
+      const color = upcoming ? colors.upcoming : colors.past;
+      const marker = L.circleMarker([p.lat, p.lng], {
+        radius: upcoming ? 8 : 6,
+        color: "#fff",
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 0.95,
+      }).addTo(map);
+      const popup = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = p.title;
+      const meta = document.createElement("div");
+      meta.textContent = `${p.event}, ${p.city}`;
+      const when = document.createElement("div");
+      when.textContent = p.dateLabel;
+      popup.append(strong, meta, when);
+      marker.bindPopup(popup);
+      markers.set(p.id, marker);
+    }
+
+    if (points.length) {
+      map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lng])), { padding: [40, 40], maxZoom: 6 });
+    } else {
+      map.setView([20, 0], 2);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-focus]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const marker = markers.get(btn.dataset.focus ?? "");
+        if (!marker) return;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        map.flyTo(marker.getLatLng(), 8);
+        marker.openPopup();
+      });
+    });
+  }
+</script>

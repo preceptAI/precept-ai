@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { getPublicationsByYear, doiUrl } from "../lib/content";
+
+const years = await getPublicationsByYear();
+const count = years.reduce((n, [, pubs]) => n + pubs.length, 0);
+---
+
+<BaseLayout title="Publications" description="Publications from the lab.">
+  <PageHeader title="Publications" lead={`${count} papers`}>
+    <label class="mt-6 block max-w-md">
+      <span class="sr-only">Search publications</span>
+      <input
+        type="search"
+        placeholder="Search title, author, journal…"
+        class="w-full rounded-md border border-line bg-bg px-3 py-2 text-sm"
+        data-pub-search
+      />
+    </label>
+  </PageHeader>
+
+  <div class="container-page space-y-10">
+    {
+      years.map(([year, pubs]) => (
+        <section data-year-group>
+          <h2 class="border-b border-line pb-2 text-sm font-medium text-muted tabular-nums">{year}</h2>
+          <ol class="mt-2 divide-y divide-line">
+            {pubs.map((p) => {
+              const href = p.data.url ?? (p.data.doi ? doiUrl(p.data.doi) : undefined);
+              const haystack = [p.data.title, p.data.journal, ...p.data.authors, ...p.data.tags].join(" ").toLowerCase();
+              return (
+                <li class="py-4" data-haystack={haystack}>
+                  <p class="font-medium">{href ? <a class="hover:underline" href={href}>{p.data.title}</a> : p.data.title}</p>
+                  <p class="mt-1 text-sm text-muted">{p.data.authors.join(", ")}</p>
+                  <p class="text-sm text-muted">
+                    {p.data.journal && <em>{p.data.journal}</em>}
+                    {p.data.pmid && <> · <a class="link" href={`https://pubmed.ncbi.nlm.nih.gov/${p.data.pmid}/`}>PubMed</a></>}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))
+    }
+    <p class="hidden text-muted" data-no-results>No publications match.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>("[data-pub-search]");
+  const groups = document.querySelectorAll<HTMLElement>("[data-year-group]");
+  const empty = document.querySelector<HTMLElement>("[data-no-results]");
+  input?.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    let any = false;
+    groups.forEach((group) => {
+      let visible = 0;
+      group.querySelectorAll<HTMLElement>("li[data-haystack]").forEach((li) => {
+        const match = !q || (li.dataset.haystack ?? "").includes(q);
+        li.hidden = !match;
+        if (match) visible++;
+      });
+      group.hidden = visible === 0;
+      if (visible) any = true;
+    });
+    empty?.classList.toggle("hidden", any);
+  });
+</script>

@@ -1,0 +1,28 @@
+# Repeating deadlines shown on the Grants page and in the grants.ics feed.
+#
+# Each entry needs: id (unique, no spaces), title, funder, and ONE OR BOTH of:
+#   yearly:  list of "MM-DD" dates that repeat every year
+#   monthly: list of days of the month (1–31; days past month-end use the last day)
+#
+# Optional:
+#   url            link to the funder's page
+#   start / end    "YYYY-MM-DD" — only show occurrences in this range
+#   shiftWeekends  true → a date on Sat/Sun moves to the following Monday (NIH rule)
+#   note           short text shown under the title
+#   draft          true → only shown in `npm run dev`, hidden on the live site
+#
+# Delete an entry to remove it; the calendar updates on the next build.
+
+- id: nih-r01-new
+  title: NIH R01 — new applications (standard due date)
+  funder: National Institutes of Health
+  url: https://grants.nih.gov/grants/how-to-apply-application-guide/due-dates-and-submission-policies/due-dates.htm
+  yearly: ["02-05", "06-05", "10-05"]
+  shiftWeekends: true
+
+- id: nih-r21-new
+  title: NIH R21 / R03 — new applications (standard due date)
+  funder: National Institutes of Health
+  url: https://grants.nih.gov/grants/how-to-apply-application-guide/due-dates-and-submission-policies/due-dates.htm
+  yearly: ["02-16", "06-16", "10-16"]
+  shiftWeekends: true

@@ -1,0 +1,165 @@
+---
+import { link } from "../lib/url";
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { getDeadlines, getFeedInfo, formatDate, isoDay, type Deadline } from "../lib/content";
+
+const deadlines = await getDeadlines();
+const feeds = await getFeedInfo();
+
+const monthKey = (d: Date) => isoDay(d).slice(0, 7);
+const months = [...new Set(deadlines.map((d) => monthKey(d.date)))];
+
+const calendar = months.map((key) => {
+  const [y, m] = key.split("-").map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const items = deadlines.filter((d) => monthKey(d.date) === key);
+  const cells: { day: number | null; ids: string }[] = [];
+  for (let i = 0; i < first.getUTCDay(); i++) cells.push({ day: null, ids: "" });
+  for (let day = 1; day <= daysInMonth; day++) {
+    const ids = items.filter((d) => d.date.getUTCDate() === day).map((d) => d.id);
+    cells.push({ day, ids: ids.join(" ") });
+  }
+  while (cells.length % 7) cells.push({ day: null, ids: "" });
+  return { key, label: formatDate(first, { month: "long", year: "numeric" }), cells, items };
+});
+
+function metaLine(d: Deadline) {
+  return [d.funder, d.number, d.amount].filter(Boolean).join(" · ");
+}
+
+function haystack(d: Deadline) {
+  return [d.title, d.funder, d.number].filter(Boolean).join(" ").toLowerCase();
+}
+
+---
+
+<BaseLayout title="Grants" description="Funding opportunities and deadlines for the year ahead.">
+  <PageHeader title="Grants" lead="Funding opportunities in health, education, and technology you may be able to apply for over the next 12 months.">
+    <div class="mt-6 space-y-4">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        <label class="w-full max-w-xs">
+          <span class="sr-only">Search grants</span>
+          <input type="search" placeholder="Search title, funder, number…" class="w-full rounded-md border border-line bg-bg px-3 py-1.5" data-grant-search />
+        </label>
+        <a class="link" href={link("/grants.ics")}>Add to your calendar (.ics)</a>
+      </div>
+      {
+        feeds.map((f) => (
+          <p class="text-xs text-muted">
+            Includes federal listings from {f.source}
+            {f.updated && <>, updated {formatDate(f.updated)}</>}. Dates marked “est.” are forecasts and may change. Always confirm deadlines on the funder’s site.
+          </p>
+        ))
+      }
+    </div>
+  </PageHeader>
+
+  <div class="container-page space-y-12">
+    {
+      calendar.map(({ key, label, cells, items }) => (
+        <section data-month={key} class="grid gap-6 md:grid-cols-[17rem_1fr]">
+          <div class="md:sticky md:top-4 md:self-start">
+            <h2 class="font-semibold">{label}</h2>
+            <div class="mt-3 grid grid-cols-7 gap-px overflow-hidden rounded-md border border-line bg-line text-center text-xs tabular-nums">
+              {["S", "M", "T", "W", "T", "F", "S"].map((d) => (
+                <div class="bg-surface py-1 font-medium text-muted" aria-hidden="true">{d}</div>
+              ))}
+              {cells.map((cell) =>
+                cell.ids ? (
+                  <a
+                    href={`#${cell.ids.split(" ")[0]}`}
+                    data-cell-ids={cell.ids}
+                    class="bg-bg py-1.5 text-muted no-underline data-[active]:bg-accent data-[active]:font-semibold data-[active]:text-white data-[active]:hover:opacity-85"
+                  >
+                    {cell.day}
+                  </a>
+                ) : (
+                  <div class="bg-bg py-1.5 text-muted">{cell.day ?? ""}</div>
+                ),
+              )}
+            </div>
+          </div>
+
+          <ul class="divide-y divide-line">
+            {items.map((d) => (
+              <li
+                id={d.id}
+                class="scroll-mt-6 py-4 first:pt-0"
+                data-date={isoDay(d.date)}
+                data-haystack={haystack(d)}
+              >
+                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <time class="mr-1 text-sm font-medium tabular-nums" datetime={isoDay(d.date)}>
+                    {formatDate(d.date, { weekday: "short", month: "short", day: "numeric" })}
+                    {d.estimated && <span class="font-normal text-muted"> (est.)</span>}
+                  </time>
+                  <span class="hidden text-xs text-muted" data-countdown />
+                </div>
+                <p class="mt-1 font-medium">{d.url ? <a class="hover:underline" href={d.url}>{d.title}</a> : d.title}</p>
+                <p class="text-sm text-muted">{metaLine(d)}</p>
+                {d.note && <p class="mt-1 text-sm text-muted">{d.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="hidden text-muted" data-empty>No deadlines match.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const today = new Date().toISOString().slice(0, 10);
+  const dayMs = 86_400_000;
+  const search = document.querySelector<HTMLInputElement>("[data-grant-search]");
+  const empty = document.querySelector<HTMLElement>("[data-empty]");
+  const items = [...document.querySelectorAll<HTMLElement>("li[data-date]")];
+
+  items.forEach((li) => {
+    const days = Math.round((Date.parse(li.dataset.date ?? "") - Date.parse(today)) / dayMs);
+    const badge = li.querySelector<HTMLElement>("[data-countdown]");
+    if (badge && days >= 0 && days <= 60) {
+      badge.textContent = days === 0 ? "· Due today" : `· ${days} day${days === 1 ? "" : "s"} left`;
+      badge.classList.remove("hidden");
+    }
+  });
+
+  function apply() {
+    const q = search?.value.trim().toLowerCase() ?? "";
+    const visible = new Set<string>();
+
+    items.forEach((li) => {
+      const show =
+        (!q || (li.dataset.haystack ?? "").includes(q)) &&
+        (li.dataset.date ?? "") >= today;
+      li.hidden = !show;
+      if (show) visible.add(li.id);
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>("[data-cell-ids]").forEach((cell) => {
+      const ids = (cell.dataset.cellIds ?? "").split(" ").filter((id) => visible.has(id));
+      cell.toggleAttribute("data-active", ids.length > 0);
+      if (ids.length) {
+        cell.href = `#${ids[0]}`;
+        cell.title = ids.map((id) => document.getElementById(id)?.querySelector("p")?.textContent?.trim()).join("\n");
+        cell.removeAttribute("tabindex");
+      } else {
+        cell.removeAttribute("href");
+        cell.removeAttribute("title");
+      }
+    });
+
+    let any = false;
+    document.querySelectorAll<HTMLElement>("section[data-month]").forEach((section) => {
+      const has = [...section.querySelectorAll<HTMLElement>("li[data-date]")].some((li) => !li.hidden);
+      section.hidden = !has;
+      if (has) any = true;
+    });
+    empty?.classList.toggle("hidden", any);
+  }
+
+  search?.addEventListener("input", apply);
+  apply();
+</script>

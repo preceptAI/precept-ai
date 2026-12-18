@@ -1,0 +1,126 @@
+---
+import { link } from "../lib/url";
+import { Image } from "astro:assets";
+import { getEntries, type CollectionEntry } from "astro:content";
+import TypeIcon from "./TypeIcon.astro";
+import { RESOURCE_TYPES } from "../data/resource-types";
+import DraftBadge from "./DraftBadge.astro";
+import { youtubeId, githubRepo, getRepoStats, formatDate, isoDay, visible } from "../lib/content";
+
+interface Props {
+  resource: CollectionEntry<"resources">;
+  hidePeople?: boolean;
+}
+
+const { resource, hidePeople = false } = Astro.props;
+const r = resource.data;
+
+const typeConfig = RESOURCE_TYPES[r.type];
+if (!typeConfig) {
+  throw new Error(
+    `Resource "${resource.id}" has type "${r.type}", which is not in src/data/resource-types.ts. ` +
+      `Change its type or add the category back. If you just edited resource-types.ts, run \`npm run clean\` and rebuild.`,
+  );
+}
+const ytId = typeConfig.videoEmbed ? youtubeId(r.url) : undefined;
+const repo = typeConfig.githubStats ? githubRepo(r.url) : undefined;
+const stats = repo ? await getRepoStats(repo) : undefined;
+function found<T extends { data: { draft?: boolean } }>(entries: (T | undefined)[], refs: { id: string }[], kind: string) {
+  const missing = refs.filter((_, i) => !entries[i]).map((ref) => ref.id);
+  if (missing.length) console.warn(`[resources] ${resource.id}: no ${kind} named ${missing.join(", ")} — skipped`);
+  return entries.filter((e): e is T => Boolean(e) && visible(e!));
+}
+
+const people = hidePeople ? [] : found(await getEntries(r.people), r.people, "person");
+const pubs = found(await getEntries(r.publications), r.publications, "publication");
+
+const meta = [
+  r.source,
+  r.duration,
+  stats && `★ ${stats.stars.toLocaleString("en-US")}`,
+  stats?.language,
+  stats ? `Updated ${formatDate(new Date(stats.pushedAt), { month: "short", year: "numeric" })}` : r.date && formatDate(r.date, { month: "short", year: "numeric" }),
+].filter(Boolean);
+
+const extraLinks = [
+  r.links.docs && { label: "Docs", href: r.links.docs },
+  r.links.repo && { label: "Code", href: r.links.repo },
+  r.links.demo && { label: "Demo", href: r.links.demo },
+].filter((l): l is { label: string; href: string } => Boolean(l));
+---
+
+<article class="flex flex-col overflow-hidden rounded-md border border-line bg-bg" data-resource-type={r.type}>
+  {
+    ytId ? (
+      <div class="relative aspect-video bg-ink" data-video={ytId} data-title={r.title}>
+        <button type="button" class="group absolute inset-0 cursor-pointer" aria-label={`Play video: ${r.title}`}>
+          <img src={`https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`} alt="" loading="lazy" class="h-full w-full object-cover" />
+          <span class="absolute inset-0 m-auto flex size-14 items-center justify-center rounded-full bg-black/70 text-white transition group-hover:bg-accent">
+            <svg viewBox="0 0 24 24" class="ml-1 size-6" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+        </button>
+      </div>
+    ) : r.image ? (
+      <Image src={r.image} alt="" widths={[400, 800]} sizes="(min-width: 1024px) 330px, 90vw" class="aspect-video w-full object-cover" />
+    ) : null
+  }
+
+  <div class="flex flex-1 flex-col p-4">
+    <p class="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted uppercase">
+      <TypeIcon type={r.type} class="size-4" />
+      {typeConfig.label}
+      {repo && <span class="font-mono normal-case tracking-normal">· {repo}</span>}
+    </p>
+    <h3 class="mt-2 font-semibold leading-snug">
+      <a href={r.url} class="hover:underline">{r.title}</a>
+      <DraftBadge show={r.draft} />
+    </h3>
+    <p class="mt-1.5 text-sm text-muted">{r.description}</p>
+
+    {meta.length > 0 && <p class="mt-3 text-xs text-muted">{meta.join(" · ")}</p>}
+
+    {
+      pubs.length > 0 && (
+        <p class="mt-3 text-xs text-muted">
+          Cite: {pubs.map((p, i) => (
+            <>{i > 0 && "; "}<a class="link" href={p.data.doi ? `https://doi.org/${p.data.doi}` : (p.data.url ?? link("/publications"))}>{p.data.title}</a></>
+          ))}
+        </p>
+      )
+    }
+
+    <div class="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-2 pt-4">
+      {
+        people.length > 0 && (
+          <p class="text-xs text-muted">
+            {people.map((p, i) => (
+              <>{i > 0 && ", "}<a class="hover:underline" href={link(`/people/${p.id}`)}>{p.data.name}</a></>
+            ))}
+          </p>
+        )
+      }
+      {
+        extraLinks.length > 0 && (
+          <p class="flex gap-3 text-sm">
+            {extraLinks.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
+          </p>
+        )
+      }
+    </div>
+  </div>
+  {r.date && <time hidden datetime={isoDay(r.date)} />}
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-video]").forEach((wrap) => {
+    wrap.querySelector("button")?.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${wrap.dataset.video}?autoplay=1`;
+      iframe.title = wrap.dataset.title ?? "Video";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.className = "absolute inset-0 h-full w-full";
+      wrap.replaceChildren(iframe);
+    });
+  });
+</script>

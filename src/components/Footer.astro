@@ -1,0 +1,25 @@
+---
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-line bg-surface text-sm text-muted">
+  <div class="container-page grid gap-6 py-10 sm:grid-cols-2">
+    <div>
+      <p class="font-medium text-ink">{site.name}</p>
+      <address class="mt-2 not-italic leading-relaxed">
+        {site.address.map((line) => <>{line}<br /></>)}
+      </address>
+    </div>
+    <div class="sm:text-right">
+      {site.email && <a class="link" href={`mailto:${site.email}`}>{site.email}</a>}
+      <ul class="mt-2 flex gap-4 sm:justify-end">
+        {site.social.scholar && <li><a class="link" href={site.social.scholar}>Google Scholar</a></li>}
+        {site.social.github && <li><a class="link" href={site.social.github}>GitHub</a></li>}
+        {site.social.bluesky && <li><a class="link" href={site.social.bluesky}>Bluesky</a></li>}
+      </ul>
+      <p class="mt-4">© {year} {site.shortName}</p>
+    </div>
+  </div>
+</footer>

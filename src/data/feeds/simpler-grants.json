@@ -1,0 +1,722 @@
+{
+  "source": "Simpler.Grants.gov",
+  "updated": "2026-11-18T15:50:38.182Z",
+  "items": [
+    {
+      "id": "ce4783ff-15da-4007-87b9-200205f2e5b6",
+      "title": "DOW Combat Readiness – Medical Research Program Translational Research Award",
+      "funder": "Defense Health Agency Contracting Activity - DHACA",
+      "number": "HT942526CRRPTRA",
+      "deadline": "2026-11-18",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://www.grants.gov/search-results-detail/362961",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "b0e57916-acbd-4700-b92c-4a4a81367e92",
+      "title": "DoW Orthopaedic, Applied Research Award",
+      "funder": "Defense Health Agency Contracting Activity - DHACA",
+      "number": "HT942526ORPARA",
+      "deadline": "2026-11-18",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://www.grants.gov/search-results-detail/362520",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "1a040f84-66ab-4cbc-a059-f2e51497817a",
+      "title": "DoW Toxic Exposures Translational Research Award",
+      "funder": "Defense Health Agency Contracting Activity - DHACA",
+      "number": "HT942526TERPTRA",
+      "deadline": "2026-11-19",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://www.grants.gov/search-results-detail/362305",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "002d36ed-9901-45b6-a1c4-2642dbf64146",
+      "title": "NIH Research Software Engineer (RSE) Award (R50 Clinical Trials Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-OD-24-011",
+      "deadline": "2026-12-04",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-OD-24-011.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "afc00d6c-1c46-41b9-bf6a-49e00362e143",
+      "title": "Network of the National Library of Medicine Training Center (U24 Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-LM-26-002",
+      "deadline": "2026-12-15",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 750000,
+      "url": "https://www.grants.gov/search-results-detail/361281",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "63380660-1956-4e7e-995c-702496ab4a12",
+      "title": "Regional Excellence for Access to Comprehensive Care for Hemophilia Networks (REACH Networks)",
+      "funder": "Health Resources and Services Administration",
+      "number": "HRSA-27-037",
+      "deadline": "2026-12-22",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 450000,
+      "url": "https://www.grants.gov/search-results-detail/363693",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "818e5c60-39e1-4009-9d8e-698d365b5ad1",
+      "title": "Intervention Research to Improve Native American Health (R01 Clinical Trial Optional)",
+      "funder": "National Institutes of Health",
+      "number": "PAR-25-379",
+      "deadline": "2027-01-07",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-379.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "8ae80981-8f34-48e1-9a75-c7ca81553ce7",
+      "title": "Personal Health Informatics for Delivering Actionable Insights to Individuals (R01 Clinical Trial Optional)",
+      "funder": "National Institutes of Health",
+      "number": "PAR-25-235",
+      "deadline": "2027-01-07",
+      "estimated": false,
+      "status": "posted",
+      "awardCeiling": 250000,
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-235.html",
+      "interests": [
+        "health informatics"
+      ]
+    },
+    {
+      "id": "20a6cfc3-0b44-4e00-bd22-7ebffe654ecd",
+      "title": "Social Psychology",
+      "funder": "U.S. National Science Foundation",
+      "number": "PD-22-1332",
+      "deadline": "2027-01-15",
+      "estimated": false,
+      "status": "posted",
+      "url": "http://www.nsf.gov/publications/pub_summ.jsp?ods_key=221332",
+      "interests": [
+        "medical education"
+      ]
+    },
+    {
+      "id": "16dd4363-d3e1-44e7-81b8-eaf8f573d0d1",
+      "title": "Maternal and Child Health (MCH) Nutrition Training Program",
+      "funder": "Health Resources and Services Administration",
+      "number": "HRSA-27-036",
+      "deadline": "2027-01-20",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 735000,
+      "url": "https://www.grants.gov/search-results-detail/363411",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "34791fde-afbf-4c3b-83c1-31bcf6c64930",
+      "title": "Clinical and Translational Science Award",
+      "funder": "National Institutes of Health",
+      "number": "PAR-28-002",
+      "deadline": "2027-01-25",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/363244",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "4f906add-a968-4b6d-998f-3affe46f681e",
+      "title": "Tribal Undergraduate to Graduate Research Training and Leadership Experiences (TURTLE) Program (UE5/T32)",
+      "funder": "National Institutes of Health",
+      "number": "PAR-24-235",
+      "deadline": "2027-01-25",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PAR-24-235.html",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "49015f5d-da01-47dd-908f-147099d9e6de",
+      "title": "Tribal Undergraduate to Graduate Research Training and Leadership Experiences (TURTLE) Program (UE5/T34)",
+      "funder": "National Institutes of Health",
+      "number": "PAR-24-236",
+      "deadline": "2027-01-25",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PAR-24-236.html",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "de341cf8-64e0-4984-ab1c-bbc7f68a9057",
+      "title": "Specialized Alcohol Research Centers (P50 Clinical trial Optional)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-AA-28-001",
+      "deadline": "2027-01-27",
+      "estimated": false,
+      "status": "posted",
+      "awardCeiling": 1150000,
+      "url": "https://www.grants.gov/search-results-detail/361216",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "7472b3bc-2bef-4494-854d-146821158d74",
+      "title": "Centers of Excellence (COE)",
+      "funder": "Health Resources and Services Administration",
+      "number": "HRSA-27-062",
+      "deadline": "2027-02-02",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 686000,
+      "url": "https://www.grants.gov/search-results-detail/363272",
+      "interests": [
+        "health professions education"
+      ]
+    },
+    {
+      "id": "320f39c0-97c6-45c9-8869-a11037978626",
+      "title": "Mathematical Sciences Infrastructure Program",
+      "funder": "U.S. National Science Foundation",
+      "number": "PD-20-1260",
+      "deadline": "2027-02-02",
+      "estimated": false,
+      "status": "posted",
+      "url": "http://www.nsf.gov/publications/pub_summ.jsp?ods_key=201260",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "e62cf002-ae6f-43c5-a5d2-780e7877f0c6",
+      "title": "Establishing a Research Network to Guide Foundational Research on Human Consciousness",
+      "funder": "National Institutes of Health",
+      "number": "RFA-AT-27-002",
+      "deadline": "2027-02-08",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/362097",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "be1a422a-7039-461b-8d40-01b3cd48bd58",
+      "title": "A Science of Science Approach to Analyzing and Innovating the Biomedical Research Enterprise (SoS:BIO)",
+      "funder": "U.S. National Science Foundation",
+      "number": "23-569",
+      "deadline": "2027-02-09",
+      "estimated": false,
+      "status": "posted",
+      "awardCeiling": 250000,
+      "url": "http://www.nsf.gov/publications/pub_summ.jsp?ods_key=nsf23569",
+      "interests": [
+        "medical education",
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "88f12b64-0fbc-44ea-a689-57ed9e9fb9dd",
+      "title": "Fiscal Year (FY) 2027 State and Regional Primary Care Association (PCA) Cooperative Agreements",
+      "funder": "Health Resources and Services Administration",
+      "number": "HRSA-27-014",
+      "deadline": "2027-02-11",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 4900000,
+      "url": "https://hrsa.my.site.com/support/s/",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "1c1ad215-73b3-44cf-afef-a386915e2f7f",
+      "title": "NLM Institutional Grants for Research Training in Biomedical Informatics, Data Science, and AI (T15 Independent Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-LM-28-001",
+      "deadline": "2027-02-11",
+      "estimated": false,
+      "status": "posted",
+      "awardCeiling": 775000,
+      "url": "https://www.grants.gov/search-results-detail/361318",
+      "interests": [
+        "health informatics"
+      ]
+    },
+    {
+      "id": "8948a203-0a88-4c6c-bbf5-14a316f4ac78",
+      "title": "Informing global polio eradication efforts through innovative modeling approaches",
+      "funder": "Centers for Disease Control-GHC",
+      "number": "CDC-RFA-JG-27-0077",
+      "deadline": "2027-02-12",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/363748",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "ff1ad4fc-0c0d-417e-a1be-b3afdd1a15dd",
+      "title": "Research on the Ethical, Legal and Social Implications (ELSI) of Genomics",
+      "funder": "National Institutes of Health",
+      "number": "PAR-28-028",
+      "deadline": "2027-02-16",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/362666",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "602cbc1a-d601-44f1-90d7-e6914ba594a6",
+      "title": "Bridge2AI Network for AI Health Science",
+      "funder": "National Institutes of Health",
+      "number": "RFA-RM-28-010",
+      "deadline": "2027-03-01",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 7000000,
+      "url": "https://www.grants.gov/search-results-detail/363107",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "0d7c15ac-bd82-4746-bcaa-086c090180bd",
+      "title": "Deployed Warfighter Protection FY27",
+      "funder": "ACC-APG-Detrick",
+      "number": "AFPMB-BAA-27-01",
+      "deadline": "2027-03-17",
+      "estimated": false,
+      "status": "posted",
+      "awardCeiling": 1100000,
+      "url": "https://www.grants.gov/search-results-detail/363946",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "3a1c4127-9699-412d-8904-742bbf20a33a",
+      "title": "Maternal and Child Health Encounters Networks (MCHEK)",
+      "funder": "Health Resources and Services Administration",
+      "number": "HRSA-27-038",
+      "deadline": "2027-03-18",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 1000000,
+      "url": "https://www.grants.gov/search-results-detail/363412",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "2a015c1d-6082-4c8c-9b37-2062ebba733f",
+      "title": "AFRL/AFOSR Fiscal Year (FY) 2027 University Center for High-Speed Aerothermoelasticity",
+      "funder": "Air Force Office of Scientific Research",
+      "number": "FA955027S0001",
+      "deadline": "2027-04-02",
+      "estimated": false,
+      "status": "posted",
+      "awardCeiling": 13750000,
+      "url": "https://www.grants.gov/search-results-detail/364172",
+      "interests": [
+        "simulation training"
+      ]
+    },
+    {
+      "id": "73f39ef2-101c-4f6a-bf77-30ebea1d8474",
+      "title": "Short Courses on Innovative Methodologies and Approaches in the Behavioral and Social Sciences (R25 Clinical Trials Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-OD-25-003",
+      "deadline": "2027-04-09",
+      "estimated": false,
+      "status": "posted",
+      "awardCeiling": 200000,
+      "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-OD-25-003.html",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "172926e9-5f18-4993-893d-ac73be5bbb9d",
+      "title": "Maternal-Child Surveillance and Partnerships for Action, Results, and Knowledge",
+      "funder": "Centers for Disease Control - NCBDDD",
+      "number": "CDC-RFA-DD-27-0028",
+      "deadline": "2027-04-26",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/363313",
+      "interests": [
+        "health informatics"
+      ]
+    },
+    {
+      "id": "18c0a9f1-fe39-4c7a-8ffd-1d8c656d666f",
+      "title": "Telehealth Nutrition Services Network Grant Program",
+      "funder": "Health Resources and Services Administration",
+      "number": "HRSA-27-044",
+      "deadline": "2027-05-01",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 300000,
+      "url": "https://www.grants.gov/search-results-detail/363277",
+      "interests": [
+        "telehealth"
+      ]
+    },
+    {
+      "id": "c7d4fdfb-bb99-4717-a08f-27b0ef4f1daa",
+      "title": "Chronic Care Telehealth Centers of Excellence Program",
+      "funder": "Health Resources and Services Administration",
+      "number": "HRSA-27-055",
+      "deadline": "2027-05-03",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 3800000,
+      "url": "https://www.grants.gov/search-results-detail/363274",
+      "interests": [
+        "telehealth",
+        "medical technology"
+      ]
+    },
+    {
+      "id": "1205cb8b-2fda-44bd-b04f-11ba98a5635c",
+      "title": "Limited Competition: The NHGRI Analysis, Visualization, and Informatics Lab-space (AnVIL) (U54 Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-HG-28-005",
+      "deadline": "2027-05-25",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/362638",
+      "interests": [
+        "health workforce training",
+        "health informatics"
+      ]
+    },
+    {
+      "id": "737f393a-019b-4517-9b44-1161ca620222",
+      "title": "NLM Grants for Scholarly Works in Biomedicine and Health (G13 Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "PAR-28-027",
+      "deadline": "2027-05-25",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 80000,
+      "url": "https://www.grants.gov/search-results-detail/363939",
+      "interests": [
+        "medical education"
+      ]
+    },
+    {
+      "id": "49313ee6-e98b-42f8-8709-8bfbd35f4d1e",
+      "title": "Undiagnosed Diseases Network (UDN) Clinical and Data Coordinating Center",
+      "funder": "National Institutes of Health",
+      "number": "PAR-27-135",
+      "deadline": "2027-05-25",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/363836",
+      "interests": [
+        "medical education",
+        "health informatics"
+      ]
+    },
+    {
+      "id": "61b50e4f-78d8-4168-8887-b095bd4efc4a",
+      "title": "Broadening Opportunities for Computational Genomics and Data Science Education (UE5 Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-HG-28-007",
+      "deadline": "2027-05-28",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/364251",
+      "interests": [
+        "health informatics"
+      ]
+    },
+    {
+      "id": "bc87b9d1-ec92-44e1-bd82-43f375fa3a73",
+      "title": "Limited Competition: NCATS Clinical and Translational Science Award (CTSA) Program Research Education Grants Programs (R25 - Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "PAR-25-197",
+      "deadline": "2027-05-28",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-197.html",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "8f3b0313-d55c-4774-bc6d-67ad95a48351",
+      "title": "Educational Hub for Expanding the Computational Genomics and Data Science Workforce (U24 Clinical Trials Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-HG-28-008",
+      "deadline": "2027-06-01",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/364269",
+      "interests": [
+        "health informatics"
+      ]
+    },
+    {
+      "id": "aa82c5d7-7060-485d-9800-541e49b2007d",
+      "title": "Single Source Competition for Biostatistical and Coordinating Center Renewal of the NIDDK CLEAR Study Consortium (Closed-Loop and Education for Hypoglycemia Awareness Restoration) (U24- Resource-Related Research Project, Cooperative Agreements)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-DK-28-117",
+      "deadline": "2027-06-10",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/364279",
+      "interests": [
+        "medical education",
+        "medical technology"
+      ]
+    },
+    {
+      "id": "bc768aba-aa46-47dc-990e-48ea87be8e79",
+      "title": "Advanced Development and Sustainment of Informatics Technologies for Cancer Research and Management (U24 Clinical Trial Optional)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-CA-28-003",
+      "deadline": "2027-06-11",
+      "estimated": true,
+      "status": "forecasted",
+      "awardCeiling": 600000,
+      "url": "https://www.grants.gov/search-results-detail/363350",
+      "interests": [
+        "health informatics"
+      ]
+    },
+    {
+      "id": "2e9a8665-5d9a-4f7e-bf07-04a50f516c01",
+      "title": "Translational Research in Maternal and Pediatric Pharmacology and Therapeutics",
+      "funder": "National Institutes of Health",
+      "number": "PAR-28-059",
+      "deadline": "2027-07-09",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/363679",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "e58d2812-d00d-46de-b4eb-97d3f215113f",
+      "title": "Change of Recipient Organization (Type 7 Parent Clinical Trial Optional)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-254",
+      "deadline": "2027-07-12",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-254.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "0a466df6-32ae-481f-866a-9b6fb30299c9",
+      "title": "Successor-in-Interest (Type 6 Parent Clinical Trial Optional)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-253",
+      "deadline": "2027-07-17",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-253.html",
+      "interests": [
+        "medical education",
+        "medical technology"
+      ]
+    },
+    {
+      "id": "e101a9db-4cd3-4a31-936d-be3ebd1bfd5d",
+      "title": "NIH Support for Conferences and Scientific Meetings (Parent R13 Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "PA-25-080",
+      "deadline": "2027-09-07",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-25-080.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "d4999547-c9a4-4812-9535-0d8d88fc4803",
+      "title": "DOD Defense Health Agency (DHA) Research & Development FY23-FY27 BROAD AGENCY ANNOUNCEMENT for Extramural Medical Research",
+      "funder": "Defense Health Agency Contracting Activity - DHACA",
+      "number": "HT942523SBAA1",
+      "deadline": "2027-09-30",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://www.grants.gov/search-results-detail/343725",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "1079c77e-80b2-4b29-8731-d11c9c9680d2",
+      "title": "Limited Competition: Resources and Workforce Development for the Regional Biocontainment Laboratories",
+      "funder": "National Institutes of Health",
+      "number": "RFA-AI-28-013",
+      "deadline": "2027-09-30",
+      "estimated": true,
+      "status": "forecasted",
+      "url": "https://www.grants.gov/search-results-detail/362951",
+      "interests": [
+        "health workforce training"
+      ]
+    },
+    {
+      "id": "c8944dab-96c4-4db9-ad50-9802ffc7228c",
+      "title": "Early-Stage Development of Informatics Technologies for Cancer Research and Management (U01 Clinical Trial Optional)",
+      "funder": "National Institutes of Health",
+      "number": "RFA-CA-27-019",
+      "deadline": "2027-10-19",
+      "estimated": false,
+      "status": "posted",
+      "awardCeiling": 300000,
+      "url": "https://www.grants.gov/search-results-detail/359892",
+      "interests": [
+        "health informatics"
+      ]
+    },
+    {
+      "id": "7cf4ba90-dba8-4cfd-bc31-5baeb10bea5f",
+      "title": "Mentored Clinical Scientist Research Career Development Award (Parent K08  Independent Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-182",
+      "deadline": "2027-11-13",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-182.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "f9eb8a1d-a0f9-4b35-9552-0ef678ba2587",
+      "title": "Mentored Clinical Scientist Research Career Development Award (Parent K08  Independent Clinical Trial Required)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-181",
+      "deadline": "2027-11-13",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-181.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "bfff80db-fe94-4069-b095-ea79fe5fe2c8",
+      "title": "Mentored Quantitative Research Development Award (Parent K25 Independent Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-191",
+      "deadline": "2027-11-13",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-191.html",
+      "interests": [
+        "health informatics",
+        "medical technology"
+      ]
+    },
+    {
+      "id": "c212a6ad-22b6-4397-a3fc-3c465f85a4f0",
+      "title": "Mentored Quantitative Research Development Award (Parent K25 Independent Clinical Trial Required)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-190",
+      "deadline": "2027-11-13",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-190.html",
+      "interests": [
+        "health informatics",
+        "medical technology"
+      ]
+    },
+    {
+      "id": "cb91feb1-23b4-49b7-b8d3-9a8fe626a5b5",
+      "title": "Mentored Research Scientist Development Award (Parent K01 - Independent Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-176",
+      "deadline": "2027-11-13",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-176.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "28685145-3771-46d6-9c2c-94db340ee74f",
+      "title": "Mentored Research Scientist Development Award (Parent K01 - Independent Clinical Trial Required)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-175",
+      "deadline": "2027-11-13",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-175.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "71f5944d-49d5-42ec-b3fb-d35a9af3e7f6",
+      "title": "NIH Pathway to Independence Award (Parent K99/R00  Independent Clinical Trial Not Allowed)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-194",
+      "deadline": "2027-11-13",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-194.html",
+      "interests": [
+        "medical technology"
+      ]
+    },
+    {
+      "id": "de903ee7-38f9-47e4-8a95-301edcf7fe46",
+      "title": "NIH Pathway to Independence Award (Parent K99/R00  Independent Clinical Trial Required)",
+      "funder": "National Institutes of Health",
+      "number": "PA-24-193",
+      "deadline": "2027-11-13",
+      "estimated": false,
+      "status": "posted",
+      "url": "https://grants.nih.gov/grants/guide/pa-files/PA-24-193.html",
+      "interests": [
+        "medical technology"
+      ]
+    }
+  ]
+}

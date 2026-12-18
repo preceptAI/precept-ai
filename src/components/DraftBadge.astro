@@ -1,0 +1,18 @@
+---
+interface Props {
+  show?: boolean;
+}
+
+const { show = false } = Astro.props;
+---
+
+{
+  show && (
+    <span
+      class="ml-1 inline-block rounded border border-dashed border-muted px-1.5 py-0.5 align-middle text-[0.65rem] font-medium tracking-wide text-muted uppercase"
+      title="Draft: visible in npm run dev only, hidden on the live site"
+    >
+      Draft
+    </span>
+  )
+}

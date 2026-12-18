@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ResourceCard from "../components/ResourceCard.astro";
+import TypeIcon from "../components/TypeIcon.astro";
+import { RESOURCE_TYPES, RESOURCE_TYPE_KEYS } from "../data/resource-types";
+import { getResources } from "../lib/content";
+
+const resources = await getResources();
+const filters = RESOURCE_TYPE_KEYS.map((type) => ({
+  type,
+  label: RESOURCE_TYPES[type].plural,
+  count: resources.filter((r) => r.data.type === type).length,
+})).filter((f) => f.count > 0);
+
+const chip =
+  "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-3 py-1 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg";
+---
+
+<BaseLayout title="Resources" description="Free tools, code, videos, and readings from the lab.">
+  <PageHeader title="Resources" lead="Free tools, code, videos, and readings from the lab.">
+    {
+      filters.length > 1 && (
+        <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by type">
+          <button type="button" class={chip} data-filter="all" aria-pressed="true">
+            All <span class="tabular-nums opacity-70">{resources.length}</span>
+          </button>
+          {filters.map((f) => (
+            <button type="button" class={chip} data-filter={f.type} aria-pressed="false">
+              <TypeIcon type={f.type} class="size-4" />
+              {f.label} <span class="tabular-nums opacity-70">{f.count}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </PageHeader>
+
+  <div class="container-page">
+    {
+      resources.length ? (
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-resource-grid>
+          {resources.map((resource) => <ResourceCard resource={resource} />)}
+        </div>
+      ) : (
+        <p class="text-muted">Nothing here yet.</p>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-resource-type]")];
+  const valid = new Set(buttons.map((b) => b.dataset.filter));
+
+  function select(type: string, updateUrl = true) {
+    if (!valid.has(type)) type = "all";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === type)));
+    cards.forEach((c) => (c.hidden = type !== "all" && c.dataset.resourceType !== type));
+    if (updateUrl) {
+      const url = new URL(location.href);
+      if (type === "all") url.searchParams.delete("type");
+      else url.searchParams.set("type", type);
+      history.replaceState(null, "", url);
+    }
+  }
+
+  buttons.forEach((b) => b.addEventListener("click", () => select(b.dataset.filter ?? "all")));
+  select(new URLSearchParams(location.search).get("type") ?? "all", false);
+</script>

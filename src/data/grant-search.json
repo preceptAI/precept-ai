@@ -1,0 +1,27 @@
+{
+  "interests": [
+    "medical education",
+    "graduate medical education",
+    "health professions education",
+    "health workforce training",
+    "simulation training",
+    "telehealth",
+    "health informatics",
+    "medical technology",
+    "virtual reality"
+  ],
+  "funding_categories": [
+    "health",
+    "education",
+    "science_technology_and_other_research_and_development"
+  ],
+  "applicant_types": [
+    "public_and_state_institutions_of_higher_education",
+    "unrestricted"
+  ],
+  "statuses": [
+    "posted",
+    "forecasted"
+  ],
+  "horizon_months": 12
+}

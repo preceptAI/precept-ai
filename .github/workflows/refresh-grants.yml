@@ -1,0 +1,56 @@
+name: Refresh grant opportunities
+
+on:
+  schedule:
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Fetch Simpler.Grants opportunities
+        env:
+          SIMPLER_GRANTS_API_KEY: ${{ secrets.SIMPLER_GRANTS_API_KEY }}
+        run: node scripts/fetch-simpler-grants.mjs
+
+      - name: Commit updated feed (if changed)
+        run: |
+          if [ -n "$(git status --porcelain src/data/feeds)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/feeds
+            git commit -m "chore: refresh grant opportunities [skip ci]"
+            git push
+          fi
+
+      # Rebuild daily even without feed changes so recurring dates and the
+      # 12-month window roll forward.
+      - name: Build with Astro
+        uses: withastro/action@v6
+        with:
+          node-version: 22
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
