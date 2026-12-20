@@ -36,7 +36,7 @@ const groups = await getGroupedPeople();
                     )}
                   </div>
                   <p class="mt-3 font-medium"><span class="group-hover:underline">{p.data.name}</span> <DraftBadge show={p.data.draft} /></p>
-                  <p class="text-sm text-muted">{p.data.role}</p>
+                  {p.data.role && <p class="text-sm text-muted">{p.data.role}</p>}
                 </a>
               </li>
             ))}

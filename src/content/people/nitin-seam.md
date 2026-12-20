@@ -3,6 +3,6 @@ name: Nitin Seam, MD
 role: Principal Investigator
 group: Faculty
 links:
-  email: nseam@som.umaryland.edu
+  website: https://www.medschool.umaryland.edu/profiles/seam-nitin/
 order: 0
 ---

@@ -14,19 +14,20 @@ const people = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
-      role: z.string(),
+      role: z.string().optional(),
       group: z.enum(["Faculty", "Researchers", "Staff", "Students", "Alumni"]),
       headshot: image().optional(),
-      links: z
-        .object({
+      links: z.preprocess(
+        (v) => v ?? {},
+        z.object({
           email: z.email().optional(),
           website: z.url().optional(),
           scholar: z.url().optional(),
           orcid: z.url().optional(),
           linkedin: z.url().optional(),
           github: z.url().optional(),
-        })
-        .default({}),
+        }),
+      ),
       order: z.number().default(0),
       draft,
     }),
