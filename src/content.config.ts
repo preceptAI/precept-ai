@@ -19,7 +19,7 @@ const people = defineCollection({
       headshot: image().optional(),
       links: z.preprocess(
         (v) => v ?? {},
-        z.object({
+        z.strictObject({
           email: z.email().optional(),
           website: z.url().optional(),
           scholar: z.url().optional(),
